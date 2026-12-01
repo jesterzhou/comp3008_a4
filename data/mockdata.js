@@ -44,28 +44,24 @@ function randomScore() {
 function randomType() {
   // const types = ["TV", "Movie", "OVA", "ONA"];
   const types = ["TV", "OVA", "ONA"]; //for sake of assignment and PoC disabling movies so we dont have to make another add to list interface since movies dont require selecting episodes watched
+  // special type are da bonus episodes from 
+
   return types[randomInt(0, types.length - 1)];
 }
 
 function randomEpisodes(type) {
   switch (type) {
-    case "Movie":
-      return 1;
-
     case "TV":
       return randomInt(12, 26);
 
     case "OVA":
-      return randomInt(2, 8);
+      return randomInt(10, 20);
 
     case "ONA":
-      return randomInt(6, 24);
-
-    case "Special":
-      return randomInt(1, 4);
+      return randomInt(10, 24);
 
     default:
-      return 1; //movie
+      return 1;
   }
 }
 
@@ -103,7 +99,7 @@ export const mockAnimeList = uniqueAnime.map((anime, index) => {
   const studio = randomStudio();
   const animeGenres = randomGenres();
 
-  const seasonCount = isMovie ? "N/A" : randomInt(2, 8); //if type is movie then cannot have season -> N/A else range from 2,8
+  const seasonCount = isMovie ? "N/A" : randomInt(4, 8); //if type is movie then cannot have season -> N/A else range from 2,8
   const gaps = isMovie
     ? []
     : Array.from(
