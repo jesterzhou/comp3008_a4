@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import Header from "../../../components/header.jsx";
 import { mockAnimeList } from "../../../data/mockdata.js";
 import Link from "next/link";
+import AddOrEdit from "../../../components/addoredit.jsx";
+
 
 async function AnimeContent({ params }) {
   const { id } = await params;
@@ -80,20 +82,9 @@ async function AnimeContent({ params }) {
             {`<`} Back to search results
           </Link>
 
-          {/* Synopsis */}
-          <section className="mt-[12px]">
-            <h2 className="text-sm font-semibold border-b border-[#bbb] pb-[5px]">
-              Synopsis
-            </h2>
-
-            <p className="mt-[9px] text-[13px] leading-[20px] text-[#444]">
-              {anime.synopsis}
-            </p>
-          </section>
-
           {/* SEASONS */}
           {anime.seasons.length > 0 && (
-            <section className="mt-[36px]">
+            <section className="mt-[12px]">
 
               <h2 className="text-sm font-semibold border-b border-[#bbb] pb-[5px]">
                 Seasons
@@ -146,7 +137,7 @@ async function AnimeContent({ params }) {
 
                     {/* Airing status */}
                     <p
-                      className={`mt-[4px] text-[11px] ${
+                      className={`mt-[4px] mb-[16px] text-[11px] ${
                         season.status === "Currently Airing"
                           ? "text-[#1d439b] font-semibold"
                           : "text-[#888]"
@@ -155,12 +146,31 @@ async function AnimeContent({ params }) {
                       {season.status}
                     </p>
 
+                      {/* ADDED AddOrEdit component so that it is on Series page (for quicker adding) */}
+                    <AddOrEdit
+                      animeId={anime.id}
+                      seasonNumber={season.number}
+                      title={season.title}
+                      totalEpisodes={season.episodes}
+                    />
+
                   </div>
                 ))}
 
               </div>
             </section>
           )}
+
+          {/* Synopsis */}
+          <section className="mt-[36px]">
+            <h2 className="text-sm font-semibold border-b border-[#bbb] pb-[5px]">
+              Synopsis
+            </h2>
+
+            <p className="mt-[9px] text-[13px] leading-[20px] text-[#444]">
+              {anime.synopsis}
+            </p>
+          </section>
 
         </div>
       </div>

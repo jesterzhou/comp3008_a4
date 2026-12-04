@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -71,8 +72,9 @@ export default function AddOrEdit({
       episodesWatched !== (entry?.episodesWatched ?? 0) ||
       userScore !== (entry?.userScore ?? null);
 
-    const canSave = !inList || hasChanges;
-
+  const canSave = !inList || hasChanges;
+  const showReturn = savedSuccessfully && !hasChanges;
+  const router = useRouter();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -214,6 +216,16 @@ export default function AddOrEdit({
       setSaving(false);
     }
   }
+
+// reset so when user goes to homepage, the modal / window popup closes the next time they enter the anime serie's season page.
+function reset() {
+  setIsOpen(false);
+  setSavedSuccessfully(false);
+  setShowDiscard(false);
+
+  router.push("/");
+}
+
   return (
     <>
       {/* ADD / EDIT BUTTON */}
@@ -475,7 +487,7 @@ export default function AddOrEdit({
   </div>
 
   {/* x and cancel button */}
-  <div className="flex gap-[12px]">
+  {/* <div className="flex gap-[12px]">
     <button
       type="button"
       onClick={requestClose}
@@ -494,6 +506,34 @@ export default function AddOrEdit({
       {saving ? "Saving..." : "Save"}
     </button>
   </div>
+   */}
+
+   {/* return to list button */}
+      <div className="flex gap-[12px]">
+      {!showReturn && (
+        <button
+          type="button"
+          onClick={requestClose}
+          disabled={saving}
+          className="cursor-pointer border border-[#ccc] px-[22px] py-[8px] text-[13px] font-semibold hover:bg-[#eee]"
+        >
+          Cancel
+        </button>
+      )}
+
+      <button
+        type="button"
+        onClick={showReturn ? reset : saveEntry}
+        disabled={saving || (!showReturn && !canSave)}
+        className="cursor-pointer rounded-[2px] bg-[#3154a1] px-[26px] py-[8px] text-[13px] font-semibold text-white hover:bg-[#24458b] disabled:cursor-not-allowed disabled:bg-[#ddd] disabled:text-[#999]"
+      >
+        {saving
+          ? "Saving..."
+          : showReturn
+            ? "Return to List"
+            : "Save"}
+      </button>
+    </div>
       </div>
     </div> 
   </div> 
@@ -513,8 +553,7 @@ export default function AddOrEdit({
 
       <div className="mx-[14px] my-[24px]">
         <p className="text-[12px] leading-[19px] text-[#444]">
-          Your changes to {title} have not been saved. If you discard them,
-          your list stays the same.
+          Your changes to {title} have not been saved. If you discard them, your list stays the same.
         </p>
       </div>
 
@@ -536,6 +575,7 @@ export default function AddOrEdit({
       </div>
     </div>
   </div>
+
 )}
     </>
   );

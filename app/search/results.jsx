@@ -56,7 +56,7 @@ function AnimeRow({ anime }) {
                     href={`/anime/${anime.id}/season/${season.number}`}
                     className="text-[#3154a1] hover:underline mr-[8pt]"
                   >
-                    Season {season.number}
+                    Season {season.number} ↗
                   </Link>
                 ))}
               </div>
